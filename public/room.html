@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncMeet - Room</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="room-wrapper">
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Video Grid -->
+            <div id="video-grid" class="video-grid">
+                <!-- Local Video -->
+                <div class="video-container" id="local-video-container">
+                    <video id="local-video" autoplay muted playsinline></video>
+                    <div class="video-label">You</div>
+                </div>
+                <!-- Remote videos will be added here -->
+            </div>
+
+            <!-- Whiteboard -->
+            <div id="whiteboard-wrapper" class="whiteboard-container">
+                <canvas id="whiteboard"></canvas>
+                <div class="whiteboard-tools" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <button id="draw-tool-btn" class="control-btn" style="width: 35px; height: 35px; font-size: 14px; background-color: var(--accent);" title="Pen"><i class="fas fa-pen"></i></button>
+                    <button id="text-tool-btn" class="control-btn" style="width: 35px; height: 35px; font-size: 14px;" title="Text"><i class="fas fa-font"></i></button>
+                    <button id="eraser-btn" class="control-btn" style="width: 35px; height: 35px; font-size: 14px;" title="Eraser"><i class="fas fa-eraser"></i></button>
+                    
+                    <div style="width: 1px; height: 20px; background-color: var(--border);"></div>
+
+                    <input type="color" id="color-picker" class="color-picker" value="#000000" title="Color" style="width: 30px; height: 30px; padding: 0; border: none; background: transparent; cursor: pointer;">
+                    <input type="range" id="brush-size" min="1" max="50" value="2" title="Brush Size" style="width: 80px; margin-bottom: 0;">
+                    
+                    <select id="font-family" style="margin-bottom: 0; padding: 4px; border-radius: 4px; background: rgba(15, 23, 42, 0.5); color: var(--text-primary); border: 1px solid var(--border); outline: none;" title="Font Family">
+                        <option value="Arial">Arial</option>
+                        <option value="'Courier New'">Courier New</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="'Times New Roman'">Times New Roman</option>
+                        <option value="Verdana">Verdana</option>
+                    </select>
+
+                    <div style="width: 1px; height: 20px; background-color: var(--border);"></div>
+
+                    <button id="clear-board-btn" class="primary" style="padding: 6px 10px;" title="Clear Board"><i class="fas fa-trash"></i></button>
+                    <button id="save-board-btn" class="primary" style="padding: 6px 10px; background-color: var(--success);" title="Save Image"><i class="fas fa-download"></i></button>
+                </div>
+            </div>
+
+            <!-- Control Bar -->
+            <div class="control-bar">
+                <button id="toggle-video" class="control-btn"><i class="fas fa-video"></i></button>
+                <button id="toggle-audio" class="control-btn"><i class="fas fa-microphone"></i></button>
+                <button id="share-screen" class="control-btn"><i class="fas fa-desktop"></i></button>
+                <button id="toggle-whiteboard" class="control-btn"><i class="fas fa-pen"></i></button>
+                <button id="leave-room" class="control-btn danger"><i class="fas fa-phone-slash"></i></button>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>Room: <span id="current-room-id"></span></div>
+                <button id="copy-link-btn" class="control-btn" style="width: 30px; height: 30px; padding: 0; font-size: 14px;" title="Copy Invite Link"><i class="fas fa-copy"></i></button>
+            </div>
+
+            <!-- Chat -->
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages go here -->
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input">
+                <input type="text" id="chat-input-text" placeholder="Type a message...">
+                <button id="send-msg-btn" class="primary"><i class="fas fa-paper-plane"></i></button>
+            </div>
+
+            <!-- File Sharing -->
+            <div class="file-sharing">
+                <form id="file-upload-form" enctype="multipart/form-data" style="display: flex; gap: 10px;">
+                    <input type="file" id="file-input" style="flex: 1; padding: 8px;">
+                    <button type="submit" class="primary"><i class="fas fa-upload"></i></button>
+                </form>
+                <div id="upload-status" style="font-size: 12px; color: var(--success); margin-top: 5px;"></div>
+                <div class="file-list" id="file-list">
+                    <!-- Shared files go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="whiteboard.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
